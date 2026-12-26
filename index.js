@@ -22,12 +22,21 @@ app.post('/api/products',(req,res) =>{
         const newProducts= {name,price,category,description,stock,currency,DOP,tag};
         products.push(newProducts);
         res.status(201).json(newProducts);
-    }
+    }s
 });
 
 app.get('/api/products',(req,res) =>{
     res.json(products);
 }); 
+
+app.get('/api/products/:id', (req, res) => {
+    const productId = req.params.id;
+    const product = products.find(p => String(p.id) === String(productId));
+    if (!product) {
+        return res.status(404).json({ message: `Product with ID ${productId} not found` });
+    }
+    res.status(200).json(product);
+});
 
 
 app.delete('/api/products', (req, res) => {
